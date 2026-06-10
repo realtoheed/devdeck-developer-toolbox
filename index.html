@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DevDeck is a fast, private, local-first toolbox for everyday developer tasks.">
+  <meta name="theme-color" content="#0b0d12">
+  <title>DevDeck — Your local developer toolbox</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to workspace</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row">
+        <a class="brand" href="#home" data-tool="home"><span class="brand-icon">&gt;_</span><span>DevDeck</span></a>
+        <button class="icon-button sidebar-close" aria-label="Close navigation">×</button>
+      </div>
+      <button class="command-trigger" aria-label="Open command palette">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <span>Search tools</span><kbd>⌘ K</kbd>
+      </button>
+      <nav class="tool-nav" aria-label="Developer tools">
+        <div class="nav-group">
+          <span class="nav-label">Workspace</span>
+          <a href="#home" data-tool="home" class="active"><span class="nav-icon">⌂</span>Overview</a>
+          <a href="#snippets" data-tool="snippets"><span class="nav-icon">▤</span>Snippets<span class="count" id="snippet-count">0</span></a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">Transform</span>
+          <a href="#json" data-tool="json"><span class="nav-icon">{ }</span>JSON Studio</a>
+          <a href="#base64" data-tool="base64"><span class="nav-icon">64</span>Base64 & URL</a>
+          <a href="#text" data-tool="text"><span class="nav-icon">Aa</span>Text Lab</a>
+          <a href="#diff" data-tool="diff"><span class="nav-icon">±</span>Text Diff</a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">Inspect</span>
+          <a href="#jwt" data-tool="jwt"><span class="nav-icon">◈</span>JWT Decoder</a>
+          <a href="#regex" data-tool="regex"><span class="nav-icon">.*</span>Regex Tester</a>
+          <a href="#timestamp" data-tool="timestamp"><span class="nav-icon">◷</span>Timestamp</a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">Generate</span>
+          <a href="#uuid" data-tool="uuid"><span class="nav-icon">#</span>UUID Generator</a>
+          <a href="#hash" data-tool="hash"><span class="nav-icon">⌁</span>Hash Generator</a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="privacy"><span></span><div><strong>Local & private</strong><small>Data never leaves your browser</small></div></div>
+        <button class="sidebar-action" id="export-data">Export data <span>⇩</span></button>
+        <label class="sidebar-action file-action">Import data <span>⇧</span><input type="file" id="import-data" accept=".json"></label>
+      </div>
+    </aside>
+
+    <section class="main-shell">
+      <header class="topbar">
+        <button class="icon-button menu-button" aria-label="Open navigation">☰</button>
+        <div class="breadcrumbs"><span>DevDeck</span><b>/</b><strong id="current-tool-name">Overview</strong></div>
+        <div class="top-actions">
+          <span class="local-status"><i></i>Local only</span>
+          <button class="icon-button" id="theme-toggle" aria-label="Switch theme">☼</button>
+          <a class="github-link" href="https://github.com/" target="_blank" rel="noreferrer" aria-label="View project on GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.84a9.4 9.4 0 0 1 2.5.34c1.9-1.29 2.74-1.02 2.74-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+          </a>
+        </div>
+      </header>
+
+      <main class="workspace" id="workspace">
+        <section class="tool-page active" data-page="home">
+          <div class="welcome">
+            <div>
+              <span class="eyebrow">Developer utility workspace</span>
+              <h1>What do you need to get done?</h1>
+              <p>Fast, focused tools for the small tasks that interrupt your flow. Everything runs locally in your browser.</p>
+            </div>
+            <button class="primary-button command-trigger-inline">Open command palette <kbd>⌘ K</kbd></button>
+          </div>
+          <div class="quick-grid">
+            <button class="quick-card accent-violet" data-open-tool="json"><span class="quick-icon">{ }</span><div><strong>Format JSON</strong><small>Validate, prettify, and minify</small></div><b>→</b></button>
+            <button class="quick-card accent-cyan" data-open-tool="jwt"><span class="quick-icon">◈</span><div><strong>Decode JWT</strong><small>Inspect headers and payloads</small></div><b>→</b></button>
+            <button class="quick-card accent-green" data-open-tool="regex"><span class="quick-icon">.*</span><div><strong>Test Regex</strong><small>Live matches and capture groups</small></div><b>→</b></button>
+            <button class="quick-card accent-orange" data-open-tool="uuid"><span class="quick-icon">#</span><div><strong>Generate UUIDs</strong><small>Bulk v4 identifiers in one click</small></div><b>→</b></button>
+          </div>
+          <div class="home-grid">
+            <section class="panel recent-panel">
+              <div class="panel-heading"><div><span class="eyebrow">History</span><h2>Recent activity</h2></div><button class="text-button" id="clear-history">Clear</button></div>
+              <div class="activity-list" id="activity-list"><div class="empty-state"><span>◷</span><p>Your recent tool activity will appear here.</p></div></div>
+            </section>
+            <section class="panel shortcut-panel">
+              <div class="panel-heading"><div><span class="eyebrow">Move faster</span><h2>Keyboard shortcuts</h2></div></div>
+              <div class="shortcut-list"><div><span>Command palette</span><kbd>⌘ K</kbd></div><div><span>Run current tool</span><kbd>⌘ ↵</kbd></div><div><span>Copy output</span><kbd>⌘ ⇧ C</kbd></div><div><span>Clear editor</span><kbd>⌘ ⇧ X</kbd></div></div>
+            </section>
+          </div>
+          <section class="privacy-banner"><div class="shield">✓</div><div><strong>Private by design</strong><p>No analytics, accounts, uploads, or server processing. Your values, tokens, and snippets stay on this device.</p></div><span>100% client-side</span></section>
+        </section>
+
+        <section class="tool-page" data-page="json">
+          <div class="page-heading"><div><span class="tool-badge violet">{ }</span><div><h1>JSON Studio</h1><p>Validate, format, minify, sort, and inspect JSON.</p></div></div><button class="secondary-button sample-button" data-sample="json">Load sample</button></div>
+          <div class="editor-toolbar"><div class="segmented"><button class="active" data-json-action="format">Format</button><button data-json-action="minify">Minify</button><button data-json-action="sort">Sort keys</button></div><div><button class="tool-button" data-clear>Clear</button><button class="tool-button" data-copy-output>Copy output</button></div></div>
+          <div class="split-editor">
+            <label class="editor-pane"><span>Input <small id="json-input-size">0 bytes</small></span><textarea id="json-input" spellcheck="false" placeholder='Paste JSON here…'></textarea></label>
+            <label class="editor-pane"><span>Output <small id="json-status">Ready</small></span><textarea id="json-output" readonly spellcheck="false" placeholder="Formatted output appears here…"></textarea></label>
+          </div>
+          <div class="error-box" id="json-error" role="alert"></div>
+        </section>
+
+        <section class="tool-page" data-page="jwt">
+          <div class="page-heading"><div><span class="tool-badge cyan">◈</span><div><h1>JWT Decoder</h1><p>Inspect token metadata and expiration locally. Signature verification is not performed.</p></div></div></div>
+          <label class="single-input"><span>Encoded token</span><textarea id="jwt-input" rows="5" spellcheck="false" placeholder="Paste a JWT token…"></textarea></label>
+          <div class="jwt-grid">
+            <section class="output-card"><div class="output-head"><span>Header</span><button data-copy-target="jwt-header">Copy</button></div><pre id="jwt-header">Waiting for a token…</pre></section>
+            <section class="output-card"><div class="output-head"><span>Payload</span><button data-copy-target="jwt-payload">Copy</button></div><pre id="jwt-payload">Waiting for a token…</pre></section>
+          </div>
+          <div class="token-meta" id="jwt-meta"></div>
+        </section>
+
+        <section class="tool-page" data-page="base64">
+          <div class="page-heading"><div><span class="tool-badge blue">64</span><div><h1>Base64 & URL</h1><p>Encode and decode common transport formats.</p></div></div></div>
+          <div class="control-row"><div class="segmented" id="codec-mode"><button class="active" data-codec="base64">Base64</button><button data-codec="url">URL</button></div><div class="segmented" id="codec-direction"><button class="active" data-direction="encode">Encode</button><button data-direction="decode">Decode</button></div></div>
+          <div class="split-editor">
+            <label class="editor-pane"><span>Input</span><textarea id="codec-input" spellcheck="false" placeholder="Enter text…"></textarea></label>
+            <label class="editor-pane"><span>Output</span><textarea id="codec-output" readonly spellcheck="false"></textarea></label>
+          </div>
+          <div class="action-row"><button class="primary-button" id="run-codec">Transform <span>→</span></button><button class="secondary-button" data-copy-target="codec-output">Copy output</button><button class="secondary-button" id="swap-codec">Swap values</button></div>
+          <div class="error-box" id="codec-error" role="alert"></div>
+        </section>
+
+        <section class="tool-page" data-page="regex">
+          <div class="page-heading"><div><span class="tool-badge green">.*</span><div><h1>Regex Tester</h1><p>Test expressions with live highlighting and match details.</p></div></div><button class="secondary-button sample-button" data-sample="regex">Load sample</button></div>
+          <div class="regex-bar"><label><span>Expression</span><div class="regex-input"><b>/</b><input id="regex-pattern" spellcheck="false" placeholder="[a-z]+"><b>/</b><input id="regex-flags" value="gi" aria-label="Regular expression flags"></div></label></div>
+          <label class="single-input"><span>Test text</span><textarea id="regex-text" rows="9" spellcheck="false" placeholder="Enter text to test against…"></textarea></label>
+          <div class="regex-results"><div class="result-summary"><strong id="match-count">0 matches</strong><span id="regex-time">Ready</span></div><div class="highlight-output" id="regex-highlight">Matches will be highlighted here.</div><div class="match-list" id="match-list"></div></div>
+          <div class="error-box" id="regex-error" role="alert"></div>
+        </section>
+
+        <section class="tool-page" data-page="timestamp">
+          <div class="page-heading"><div><span class="tool-badge amber">◷</span><div><h1>Timestamp Converter</h1><p>Convert Unix timestamps and human-readable dates.</p></div></div></div>
+          <section class="now-card"><div><span class="eyebrow">Current Unix time</span><strong id="live-timestamp">—</strong></div><button class="secondary-button" data-copy-target="live-timestamp">Copy</button></section>
+          <div class="converter-grid">
+            <section class="panel converter-card"><h2>Unix to date</h2><label>Timestamp<input id="unix-input" inputmode="numeric" placeholder="1718006400"></label><button class="primary-button" id="convert-unix">Convert</button><div class="conversion-output" id="unix-output">Enter seconds or milliseconds.</div></section>
+            <section class="panel converter-card"><h2>Date to Unix</h2><label>Date and time<input type="datetime-local" id="date-input"></label><button class="primary-button" id="convert-date">Convert</button><div class="conversion-output" id="date-output">Choose a local date and time.</div></section>
+          </div>
+        </section>
+
+        <section class="tool-page" data-page="uuid">
+          <div class="page-heading"><div><span class="tool-badge orange">#</span><div><h1>UUID Generator</h1><p>Generate secure version 4 UUIDs in bulk.</p></div></div></div>
+          <div class="generator-controls"><label>Quantity<input type="number" id="uuid-count" min="1" max="100" value="5"></label><label class="check-label"><input type="checkbox" id="uuid-uppercase">Uppercase</label><label class="check-label"><input type="checkbox" id="uuid-hyphens" checked>Include hyphens</label><button class="primary-button" id="generate-uuid">Generate UUIDs</button></div>
+          <section class="output-card tall"><div class="output-head"><span>Generated values</span><button data-copy-target="uuid-output">Copy all</button></div><pre id="uuid-output"></pre></section>
+        </section>
+
+        <section class="tool-page" data-page="hash">
+          <div class="page-heading"><div><span class="tool-badge pink">⌁</span><div><h1>Hash Generator</h1><p>Create SHA digests using the browser's native Web Crypto API.</p></div></div></div>
+          <label class="single-input"><span>Input text</span><textarea id="hash-input" rows="8" placeholder="Enter text to hash…"></textarea></label>
+          <div class="control-row"><label>Algorithm<select id="hash-algorithm"><option>SHA-256</option><option>SHA-384</option><option>SHA-512</option><option>SHA-1</option></select></label><button class="primary-button" id="generate-hash">Generate hash</button></div>
+          <section class="output-card"><div class="output-head"><span>Digest</span><button data-copy-target="hash-output">Copy</button></div><pre id="hash-output">Hash output appears here…</pre></section>
+        </section>
+
+        <section class="tool-page" data-page="text">
+          <div class="page-heading"><div><span class="tool-badge blue">Aa</span><div><h1>Text Lab</h1><p>Clean, transform, count, and normalize text.</p></div></div></div>
+          <div class="text-actions"><button data-text-action="upper">UPPERCASE</button><button data-text-action="lower">lowercase</button><button data-text-action="title">Title Case</button><button data-text-action="camel">camelCase</button><button data-text-action="snake">snake_case</button><button data-text-action="kebab">kebab-case</button><button data-text-action="trim">Trim lines</button><button data-text-action="dedupe">Remove duplicates</button></div>
+          <label class="single-input"><span>Text</span><textarea id="text-input" rows="15" placeholder="Enter or paste text…"></textarea></label>
+          <div class="text-stats"><span><strong id="stat-chars">0</strong>Characters</span><span><strong id="stat-words">0</strong>Words</span><span><strong id="stat-lines">0</strong>Lines</span><span><strong id="stat-reading">0 min</strong>Reading time</span><button class="secondary-button" data-copy-target="text-input">Copy text</button></div>
+        </section>
+
+        <section class="tool-page" data-page="diff">
+          <div class="page-heading"><div><span class="tool-badge red">±</span><div><h1>Text Diff</h1><p>Compare two blocks line by line.</p></div></div><button class="primary-button" id="run-diff">Compare text</button></div>
+          <div class="split-editor">
+            <label class="editor-pane"><span>Original</span><textarea id="diff-left" spellcheck="false"></textarea></label>
+            <label class="editor-pane"><span>Changed</span><textarea id="diff-right" spellcheck="false"></textarea></label>
+          </div>
+          <div class="diff-summary" id="diff-summary"></div><div class="diff-output" id="diff-output"></div>
+        </section>
+
+        <section class="tool-page" data-page="snippets">
+          <div class="page-heading"><div><span class="tool-badge violet">▤</span><div><h1>Snippets</h1><p>Keep small pieces of code and text available on this device.</p></div></div><button class="primary-button" id="new-snippet">New snippet <span>+</span></button></div>
+          <div class="snippet-search"><input id="snippet-search" type="search" placeholder="Search snippets…"><select id="snippet-filter"><option value="">All languages</option></select></div>
+          <div class="snippet-grid" id="snippet-grid"></div>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <div class="palette-backdrop" id="palette" aria-hidden="true">
+    <section class="command-palette" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="palette-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="palette-input" placeholder="Search tools and actions…" autocomplete="off"><kbd>ESC</kbd></div>
+      <div class="palette-results" id="palette-results"></div>
+      <div class="palette-footer"><span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>↵</kbd> Open</span></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="snippet-modal" aria-hidden="true">
+    <form class="modal" id="snippet-form">
+      <div class="modal-head"><div><span class="eyebrow">Local snippet</span><h2 id="snippet-modal-title">New snippet</h2></div><button type="button" class="icon-button modal-close" aria-label="Close modal">×</button></div>
+      <input type="hidden" id="snippet-id">
+      <label>Title<input id="snippet-title" required placeholder="e.g. Fetch with timeout"></label>
+      <div class="field-row"><label>Language<input id="snippet-language" placeholder="JavaScript"></label><label>Tags<input id="snippet-tags" placeholder="fetch, api"></label></div>
+      <label>Content<textarea id="snippet-content" rows="12" required spellcheck="false"></textarea></label>
+      <div class="modal-actions"><button type="button" class="secondary-button modal-close">Cancel</button><button class="primary-button" type="submit">Save snippet</button></div>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
